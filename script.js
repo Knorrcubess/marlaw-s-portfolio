@@ -92,5 +92,19 @@ if ('IntersectionObserver' in window) {
   revealTargets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
 }
 
+/* ===== PROJECT GALLERY ===== */
+document.querySelectorAll('.project__gallery').forEach(gallery => {
+  const main = gallery.querySelector('.project__img');
+  main.addEventListener('click', () => window.open(main.getAttribute('src'), '_blank'));
+  gallery.querySelectorAll('.project__thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      main.src = thumb.dataset.src;
+      main.alt = thumb.dataset.alt;
+      gallery.querySelectorAll('.project__thumb').forEach(t => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+    });
+  });
+});
+
 /* ===== FOOTER YEAR ===== */
 document.getElementById('year').textContent = new Date().getFullYear();
